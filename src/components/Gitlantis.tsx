@@ -48,11 +48,10 @@ export const Gitlantis = ({ onProjectSelect }: GitlantisProps) => {
     else explorerElement.requestFullscreen();
   };
 
-  // Automatically request fullscreen when opening the explorer
+  // Toggle between All Projects grid and 3D Ocean Explorer
   const handleExplorerToggle = () => {
-    const explorerElement = document.getElementById("gitlantis-explorer");
-    if (explorerElement && !document.fullscreenElement) {
-      explorerElement.requestFullscreen();
+    if (showExplorer && document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
     }
     setShowExplorer((prev) => !prev);
   };
@@ -123,16 +122,85 @@ export const Gitlantis = ({ onProjectSelect }: GitlantisProps) => {
   const overlayVisible = "opacity-100 translate-y-0";
   const overlayHidden = "opacity-0 -translate-y-8 pointer-events-none";
 
+  if (!showExplorer) {
+    return (
+      <div id="gitlantis-explorer" className="w-full space-y-6">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+          <h3 className="text-2xl font-bold text-foreground">All Projects</h3>
+          <button
+            onClick={handleExplorerToggle}
+            className="px-4 py-2 bg-primary/15 text-primary border border-primary/40 rounded-lg hover:bg-primary/25 transition-colors font-medium text-sm"
+          >
+            🌊 Open 3D Ocean Explorer
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {projectsData.map((project) => (
+            <div
+              key={project.id}
+              className="flex flex-col gap-4 p-5 bg-background/80 rounded-2xl shadow-lg border border-border hover:border-primary/40 transition-colors"
+            >
+              {project.image && (
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="w-full h-44 object-cover rounded-xl"
+                />
+              )}
+              <div className="flex-1 flex flex-col">
+                <h4 className="text-xl font-bold text-primary">{project.title}</h4>
+                <p className="text-sm text-muted-foreground my-2 flex-1">{project.description}</p>
+                <div className="flex flex-wrap gap-2 mt-2">
+                  {project.technologies?.map((tech, idx) => (
+                    <span
+                      key={idx}
+                      className="px-2 py-1 bg-primary/20 text-primary rounded text-xs"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+                <div className="flex gap-4 mt-4">
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm font-medium text-primary hover:text-primary/80 transition-colors"
+                    >
+                      Code →
+                    </a>
+                  )}
+                  {project.live && (
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm font-medium text-primary hover:text-primary/80 transition-colors"
+                    >
+                      Live Demo →
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div
       id="gitlantis-explorer"
-      className="relative w-full h-screen bg-gradient-to-b from-sky-300 via-sky-100 to-blue-500 overflow-hidden"
+      className="relative w-full h-[600px] rounded-xl border border-border bg-gradient-to-b from-sky-300 via-sky-100 to-blue-500 overflow-hidden"
     >
       <SEO
         title="Portfolio Explorer - Interactive 3D Navigation"
         description="Explore my portfolio projects in an immersive 3D ocean world. Navigate through projects as lighthouses and skills as buoys."
         keywords="3D portfolio, interactive navigation, three.js, React Three Fiber, immersive experience"
-        canonicalUrl="https://portfolio.dev/explore"
+        canonicalUrl="https://jessechetty-my-portfolio.netlify.app"
       />
 
       {/* Toggle Buttons */}
@@ -141,74 +209,15 @@ export const Gitlantis = ({ onProjectSelect }: GitlantisProps) => {
           onClick={handleExplorerToggle}
           className="px-4 py-2 bg-background/80 backdrop-blur-sm border border-border rounded-lg hover:bg-background/90 transition-colors"
         >
-          {showExplorer ? "📂 Show Projects" : "🌊 Open 3D Ocean Explorer"}
+          📂 Show Projects
         </button>
-        {showExplorer && (
-          <button
-            onClick={handleFullscreen}
-            className="px-4 py-2 bg-background/80 backdrop-blur-sm border border-border rounded-lg hover:bg-background/90 transition-colors"
-          >
-            ⛶ Fullscreen
-          </button>
-        )}
+        <button
+          onClick={handleFullscreen}
+          className="px-4 py-2 bg-background/80 backdrop-blur-sm border border-border rounded-lg hover:bg-background/90 transition-colors"
+        >
+          ⛶ Fullscreen
+        </button>
       </div>
-
-      {/* Folder View */}
-      {!showExplorer && (
-        <div className="absolute inset-0 overflow-y-auto bg-background/90 px-10 pb-10 pt-20 z-20">
-          <h2 className="text-3xl font-bold mb-6 text-center">All Projects</h2>
-          <div className="flex flex-col gap-6 max-w-3xl mx-auto">
-            {projectsData.map((project) => (
-              <div
-                key={project.id}
-                className="flex flex-col md:flex-row gap-4 p-4 bg-background/80 rounded-2xl shadow-lg border border-border"
-              >
-                {project.image && (
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full md:w-48 h-48 object-cover rounded-xl"
-                  />
-                )}
-                <div className="flex-1">
-                  <h3 className="text-2xl font-bold text-primary">{project.title}</h3>
-                  <p className="text-sm text-muted-foreground my-2">{project.description}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {project.technologies?.map((tech, idx) => (
-                      <span
-                        key={idx}
-                        className="px-2 py-1 bg-primary/20 text-primary rounded text-xs"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                  <div className="flex gap-4 mt-2">
-                    {project.github && (
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        className="text-sm text-primary hover:text-primary/80 transition-colors"
-                      >
-                        Code
-                      </a>
-                    )}
-                    {project.live && (
-                      <a
-                        href={project.live}
-                        target="_blank"
-                        className="text-sm text-primary hover:text-primary/80 transition-colors"
-                      >
-                        Live Demo
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
 
       {/* 3D Scene */}
       {showExplorer && (

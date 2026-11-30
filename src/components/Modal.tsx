@@ -119,7 +119,7 @@ export const Modal = ({ isOpen, content, onClose }: ModalProps) => {
               </ul>
             </div>
 
-            <div className="w-full h-[600px] rounded-xl overflow-hidden border border-border">
+            <div className="w-full">
               <KeyboardControls map={keyboardMap}>
                 <Gitlantis onProjectSelect={handleProjectSelect} />
               </KeyboardControls>
