@@ -82,12 +82,12 @@ export const skillsData = [
 export const projectsData = [
   {
     id: 0,
-    title: 'AI Game Master — Live Multiplayer RPG Engine',
+    title: 'Aether AI Engine — Live Multiplayer RPG',
     description: 'A real-time multiplayer RPG engine featuring a live AI Game Master, interactive tactical grid map, custom SVG dice rolls, and multi-computer WebRTC sync.',
     technologies: ['AI Game Master', 'WebRTC', 'React', 'TypeScript'],
     image: '',
     github: '',
-    live: 'https://superlative-kangaroo-330659.netlify.app/',
+    live: 'https://aether-ai-engine.netlify.app/',
     featured: true
   },
   {
