@@ -102,29 +102,66 @@ export const Boat = () => {
     };
   }, [isFullscreen, isDragging, lastMouse, gl]);
 
+  // Touch drag camera control for mobile
+  useEffect(() => {
+    let lastTouch: { x: number; y: number } | null = null;
+
+    const handleTouchStart = (e: TouchEvent) => {
+      if (e.touches.length === 1) {
+        lastTouch = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      }
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      if (e.touches.length === 1 && lastTouch) {
+        const dx = e.touches[0].clientX - lastTouch.x;
+        const dy = e.touches[0].clientY - lastTouch.y;
+        orbitYaw.current -= dx * 0.004;
+        orbitPitch.current = Math.max(0, Math.min(Math.PI / 3, orbitPitch.current - dy * 0.004));
+        lastTouch = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      }
+    };
+
+    const handleTouchEnd = () => {
+      lastTouch = null;
+    };
+
+    const dom = gl.domElement;
+    dom.addEventListener('touchstart', handleTouchStart, { passive: true });
+    dom.addEventListener('touchmove', handleTouchMove, { passive: true });
+    dom.addEventListener('touchend', handleTouchEnd, { passive: true });
+
+    return () => {
+      dom.removeEventListener('touchstart', handleTouchStart);
+      dom.removeEventListener('touchmove', handleTouchMove);
+      dom.removeEventListener('touchend', handleTouchEnd);
+    };
+  }, [gl]);
+
   useFrame(() => {
     if (!boatRef.current) return;
 
     const keys = getKeys();
+    const touch = useGitlantisStore.getState().touchControls;
     let moved = false;
 
     // --- Boat rotation ---
-    if (keys.left) {
+    if (keys.left || touch.left) {
       boatRef.current.rotation.y += rotationSpeed;
       moved = true;
     }
-    if (keys.right) {
+    if (keys.right || touch.right) {
       boatRef.current.rotation.y -= rotationSpeed;
       moved = true;
     }
 
     // --- Boat movement ---
     const direction = new Vector3();
-    if (keys.forward) {
+    if (keys.forward || touch.forward) {
       direction.z = speed;
       moved = true;
     }
-    if (keys.backward) {
+    if (keys.backward || touch.backward) {
       direction.z = -speed;
       moved = true;
     }

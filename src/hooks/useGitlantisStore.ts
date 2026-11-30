@@ -2,6 +2,13 @@
 import { create } from 'zustand';
 import { Vector3 } from 'three';
 
+interface TouchControls {
+  forward: boolean;
+  backward: boolean;
+  left: boolean;
+  right: boolean;
+}
+
 interface GitlantisState {
   boatPosition: [number, number, number];
   boatRotation: [number, number, number];
@@ -10,6 +17,7 @@ interface GitlantisState {
   isNavigating: boolean;
   cameraFollow: boolean;
   hasMoved: boolean;
+  touchControls: TouchControls;
 
   projects: { id: string; title: string; featured?: boolean; position: [number, number, number] }[];
   skills: { name: string; category: string; level: number; position: [number, number, number] }[];
@@ -21,6 +29,8 @@ interface GitlantisState {
   setIsNavigating: (navigating: boolean) => void;
   toggleCameraFollow: () => void;
   setHasMoved: (moved: boolean) => void;
+  setTouchControl: (key: keyof TouchControls, active: boolean) => void;
+  resetTouchControls: () => void;
 
   setProjects: (projects: GitlantisState['projects']) => void;
   setSkills: (skills: GitlantisState['skills']) => void;
@@ -34,6 +44,7 @@ export const useGitlantisStore = create<GitlantisState>((set) => ({
   isNavigating: false,
   cameraFollow: true,
   hasMoved: false,
+  touchControls: { forward: false, backward: false, left: false, right: false },
 
   projects: [],
   skills: [],
@@ -45,6 +56,12 @@ export const useGitlantisStore = create<GitlantisState>((set) => ({
   setIsNavigating: (navigating) => set({ isNavigating: navigating }),
   toggleCameraFollow: () => set((state) => ({ cameraFollow: !state.cameraFollow })),
   setHasMoved: (moved) => set({ hasMoved: moved }),
+  setTouchControl: (key, active) =>
+    set((state) => ({
+      touchControls: { ...state.touchControls, [key]: active },
+    })),
+  resetTouchControls: () =>
+    set({ touchControls: { forward: false, backward: false, left: false, right: false } }),
 
   setProjects: (projects) => set({ projects }),
   setSkills: (skills) => set({ skills }),

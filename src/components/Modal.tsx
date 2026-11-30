@@ -124,60 +124,6 @@ export const Modal = ({ isOpen, content, onClose }: ModalProps) => {
                 <Gitlantis onProjectSelect={handleProjectSelect} />
               </KeyboardControls>
             </div>
-
-            {selectedProject && !isGitlantisFullscreen && (
-              <div className="glass-effect rounded-xl p-6 animate-fade-in">
-                <div className="flex items-start space-x-4">
-                  <img
-                    src={selectedProject.image}
-                    alt={selectedProject.title}
-                    className="w-24 h-24 rounded-lg object-cover flex-shrink-0"
-                  />
-                  <div className="flex-grow">
-                    <h3 className="text-xl font-bold mb-2 text-primary">
-                      {selectedProject.title}
-                    </h3>
-                    <p className="text-muted-foreground mb-3">
-                      {selectedProject.description}
-                    </p>
-                    <div className="flex flex-wrap gap-2 mb-3">
-                      {selectedProject.technologies.map((tech: string, idx: number) => (
-                        <span
-                          key={idx}
-                          className="px-2 py-1 bg-primary/20 text-primary rounded text-xs"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                    <div className="flex space-x-4">
-                      {selectedProject.github && (
-                        <a
-                          href={selectedProject.github}
-                          className="flex items-center space-x-2 text-sm text-primary hover:text-primary/80 transition-colors"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <FontAwesomeIcon icon={faGithub} />
-                          <span>Code</span>
-                        </a>
-                      )}
-                      {selectedProject.live && (
-                        <a
-                          href={selectedProject.live}
-                          className="flex items-center space-x-2 text-sm text-primary hover:text-primary/80 transition-colors"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <FontAwesomeIcon icon={faExternalLinkAlt} />
-                          <span>Live Demo</span>
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
           </div>
         );
 

@@ -78,7 +78,10 @@ export const Lighthouse = ({ project, position, onSelect, desiredHeight, yOffset
     }
   });
 
-  const handleClick = () => onSelect(project);
+  const handleClick = (e: any) => {
+    e.stopPropagation();
+    onSelect(project);
+  };
 
   return (
     <group
