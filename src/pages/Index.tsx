@@ -26,10 +26,10 @@ const Index = () => {
   return (
     <>
       <SEO
-        title="Jesse Chetty - Full-Stack Developer & UI/UX Designer"
-        description="Experienced full-stack developer specializing in React, Node.js, and modern web technologies. View my portfolio of innovative projects and get in touch."
-        keywords="full-stack developer, React developer, Node.js, web development, UI/UX design, portfolio"
-        canonicalUrl="https://portfolio.dev"
+        title="Jesse Chetty - Game Developer, AI World-Builder & Creator"
+        description="19-year-old South African game developer & AI builder (coding since age 10). Building living 3D Unreal Engine 5 worlds powered by a live AI Game Master."
+        keywords="game developer, Unreal Engine 5, AI Game Master, C++, indie game studio, creator, South Africa, portfolio"
+        canonicalUrl="https://jessechetty-my-portfolio.netlify.app"
       />
 
       <main className="min-h-screen gradient-hero">

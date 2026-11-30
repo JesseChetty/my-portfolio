@@ -31,7 +31,7 @@ export const Gitlantis = ({ onProjectSelect }: GitlantisProps) => {
   const setHasMoved = useGitlantisStore((state) => state.setHasMoved);
 
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [showExplorer, setShowExplorer] = useState(true);
+  const [showExplorer, setShowExplorer] = useState(false);
   const [orbitEnabled, setOrbitEnabled] = useState(false);
   const [activeProject, setActiveProject] = useState<any>(null);
   const [lookDismissed, setLookDismissed] = useState(false);
@@ -141,7 +141,7 @@ export const Gitlantis = ({ onProjectSelect }: GitlantisProps) => {
           onClick={handleExplorerToggle}
           className="px-4 py-2 bg-background/80 backdrop-blur-sm border border-border rounded-lg hover:bg-background/90 transition-colors"
         >
-          {showExplorer ? "📂 Show Projects" : "🌊 Open Explorer"}
+          {showExplorer ? "📂 Show Projects" : "🌊 Open 3D Ocean Explorer"}
         </button>
         {showExplorer && (
           <button
@@ -155,7 +155,7 @@ export const Gitlantis = ({ onProjectSelect }: GitlantisProps) => {
 
       {/* Folder View */}
       {!showExplorer && (
-        <div className="absolute inset-0 overflow-y-auto bg-background/90 p-10 z-20">
+        <div className="absolute inset-0 overflow-y-auto bg-background/90 px-10 pb-10 pt-20 z-20">
           <h2 className="text-3xl font-bold mb-6 text-center">All Projects</h2>
           <div className="flex flex-col gap-6 max-w-3xl mx-auto">
             {projectsData.map((project) => (

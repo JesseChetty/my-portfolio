@@ -81,6 +81,16 @@ export const skillsData = [
 
 export const projectsData = [
   {
+    id: 0,
+    title: 'AI Game Master — Live Multiplayer RPG Engine',
+    description: 'A real-time multiplayer RPG engine featuring a live AI Game Master, interactive tactical grid map, custom SVG dice rolls, and multi-computer WebRTC sync.',
+    technologies: ['AI Game Master', 'WebRTC', 'React', 'TypeScript'],
+    image: '',
+    github: '',
+    live: 'https://superlative-kangaroo-330659.netlify.app/',
+    featured: true
+  },
+  {
     id: 1,
     title: 'Dungeon Escape',
     description: 'A first-person puzzle escape game built in Unreal Engine 5.',

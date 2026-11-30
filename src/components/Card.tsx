@@ -49,8 +49,11 @@ export const Card = ({ data, isFocused, onClick, onExplore }: CardProps) => {
           <h1 className="text-6xl md:text-8xl font-bold mb-6 text-gradient-primary animate-fade-in">
             Jesse Chetty
           </h1>
-          <p className="text-2xl md:text-3xl text-muted-foreground mb-8 animate-fade-in-up">
-            Full-Stack Developer & UI/UX Designer
+          <p className="text-2xl md:text-3xl text-muted-foreground mb-3 animate-fade-in-up">
+            Game Developer, AI World-Builder &amp; Creator
+          </p>
+          <p className="text-sm md:text-base text-muted-foreground/80 mb-8 animate-fade-in-up">
+            Unreal Engine 5 • Live AI Game Master Systems • Coding Since Age 10
           </p>
           <button
             onClick={onExplore} // ✅ call the new handler when clicked
