@@ -3,6 +3,7 @@ import { Canvas } from "@react-three/fiber";
 import { Suspense, useState, useEffect } from "react";
 import { OrbitControls } from "@react-three/drei";
 import { Ocean } from "./gitlantis/Ocean";
+import { Thunderstorm } from "./gitlantis/Thunderstorm";
 import { Boat } from "./gitlantis/Boat";
 import { ProjectLighthouses } from "./gitlantis/ProjectLighthouses";
 import { SkillBuoys } from "./gitlantis/SkillBuoys";
@@ -242,7 +243,7 @@ export const Gitlantis = ({ onProjectSelect }: GitlantisProps) => {
       id="gitlantis-explorer"
       className={`relative w-full ${
         isFullscreen ? "h-screen rounded-none" : "h-[70vh] min-h-[480px] max-h-[680px] rounded-xl"
-      } border border-border bg-gradient-to-b from-sky-300 via-sky-100 to-blue-500 overflow-hidden select-none`}
+      } border border-border bg-slate-950 overflow-hidden select-none`}
     >
       <SEO
         title="Portfolio Explorer - Interactive 3D Navigation"
@@ -272,17 +273,10 @@ export const Gitlantis = ({ onProjectSelect }: GitlantisProps) => {
         camera={{ position: [0, 12, 20], fov: 60 }}
         shadows
         className="absolute inset-0"
-        gl={{ antialias: true, alpha: true }}
+        gl={{ antialias: true, alpha: false }}
       >
         <Suspense fallback={null}>
-          <ambientLight intensity={0.6} />
-          <directionalLight
-            position={[10, 20, 10]}
-            intensity={1}
-            castShadow
-            shadow-mapSize-width={2048}
-            shadow-mapSize-height={2048}
-          />
+          <Thunderstorm />
           <Ocean />
           <Boat />
           <ProjectLighthouses

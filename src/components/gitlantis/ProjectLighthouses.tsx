@@ -104,9 +104,10 @@ export const Lighthouse = ({ project, position, onSelect, desiredHeight, yOffset
       ) : null}
 
       <group ref={lightRef} position={[0, modelHeight - 0.5, 0]}>
+        <pointLight color="#ffd166" intensity={18} distance={38} decay={1.6} />
         <mesh position={[0, 0, 0.8]}>
-          <boxGeometry args={[0.2, 0.5, 0.2]} />
-          <meshStandardMaterial color="#ffffff" emissive="#ffff00" emissiveIntensity={0.5} />
+          <boxGeometry args={[0.25, 0.55, 0.25]} />
+          <meshStandardMaterial color="#fff7cc" emissive="#ffb703" emissiveIntensity={2.5} />
         </mesh>
       </group>
 
